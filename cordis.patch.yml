@@ -1,0 +1,4 @@
+- insert:
+    - id: git-quick-push
+      name: "@mr-zbh/dsh-git-quick-push"
+      config: {}

@@ -1,0 +1,36 @@
+{
+  "name": "@mr-zbh/dsh-git-quick-push",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-shot git for DSH: stage, commit, fetch and push a repository in a single agent tool call (git_quick_push), replacing the multi-step status/diff/commit/fetch/push round-trips.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "git",
+    "push",
+    "commit"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

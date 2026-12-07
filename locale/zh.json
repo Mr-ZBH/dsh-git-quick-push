@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Git 快速推送",
+    "description": "提供 git_quick_push 工具：一次调用完成暂存（全部或指定 files）、仅在已有暂存时提交，然后拉取并推送分支，返回精简状态。http(s) 远端认证凭据按次传入，不落盘、不出现在命令行。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

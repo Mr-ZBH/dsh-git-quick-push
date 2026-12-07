@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Git quick push",
+    "description": "Adds the git_quick_push agent tool: one call stages all changes (or files), commits only when something is staged, then fetches and pushes a branch, returning a compact status. Credentials for an authenticated http(s) remote are passed per call and never written to disk or placed on the command line.",
+    "detail": "docs/DETAIL.md"
+  }
+}
