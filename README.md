@@ -1,49 +1,42 @@
-# Git quick push for DSH
+# Git 快速推送（DSH 插件）
 
-A DSH (DeepSeek Harness) Host bundle that registers the **`git_quick_push`** agent tool.
-One call stages, commits (only if something is staged), fetches and pushes a repository,
-returning a compact status — removing the usual multi-turn
-status / diff / commit / fetch / push sequence.
+**中文** ｜ [English](README.en.md)
 
-## Requirements
+一个 DSH（DeepSeek Harness）Host 插件包，注册 **`git_quick_push`** 智能体工具。一次调用即可暂存、提交（仅当有已暂存内容时）、拉取并推送一个仓库，返回精简状态——免除通常多轮的 status / diff / commit / fetch / push 往返。
 
-- A DSH installation that supports bundles (`dsh.bundle.patch`).
-- `git` on the `PATH`.
+## 环境要求
 
-## Install
+- 支持 bundle（`dsh.bundle.patch`）的 DSH 安装。
+- `PATH` 中有 `git`。
 
-1. Put this package somewhere on disk.
-2. In DSH: **Plugins → Add plugin**, choose this directory; or use the `plugin_manager`
-   tool with `action: "install_bundle"` and `target` = the absolute package directory.
-3. The `git_quick_push` tool becomes available to the assistant.
+## 安装
 
-## Parameters
+1. 将本包放到磁盘任意位置。
+2. 在 DSH 中：**插件 → 添加插件**，选择该目录；或使用 `plugin_manager` 工具，`action: "install_bundle"`，`target` = 该包的绝对路径。
+3. 助手即可使用 `git_quick_push` 工具。
 
-| Name | Type | Description |
+## 参数
+
+| 名称 | 类型 | 说明 |
 | --- | --- | --- |
-| `dir` | string (required) | Absolute path to the git working tree. |
-| `message` | string | Commit message. Required only when there are staged changes. |
-| `files` | string[] | Paths to stage. Omit to `git add -A`. |
-| `branch` | string | Branch to push. Defaults to the current branch. |
-| `remote` | string | Remote name. Defaults to `origin`. |
-| `push` | boolean | Set `false` to only stage + commit, skipping fetch/push. |
-| `username` / `password` | string | Credentials for an authenticated http(s) remote, used for this call only. |
-| `name` / `email` | string | Optional commit author identity for this commit. |
+| `dir` | string（必填） | git 工作树的绝对路径。 |
+| `message` | string | 提交信息。仅在有已暂存内容时需要。 |
+| `files` | string[] | 要暂存的路径。省略则 `git add -A`。 |
+| `branch` | string | 要推送的分支。默认当前分支。 |
+| `remote` | string | 远程名。默认 `origin`。 |
+| `push` | boolean | 设为 `false` 则只暂存 + 提交，跳过拉取/推送。 |
+| `username` / `password` | string | 已认证 http(s) 远程的凭据，仅本次调用使用。 |
+| `name` / `email` | string | 本次提交可选的提交者身份。 |
 
-## Behavior and limits
+## 行为与限制
 
-- Stages all changes by default (or only `files`).
-- Commits **only** when something is staged; a clean tree is reported and the push still
-  runs so any already-committed, unpushed commits are sent.
-- Fetches before pushing (best-effort); a fetch failure is reported as a warning and does
-  not abort the push.
-- Credentials are handed to git through an in-process credential helper that reads
-  environment variables — they are never written to disk and never placed on the command
-  line.
-- The tool does **not** review the diff for you; inspect changes first when a review
-  matters.
+- 默认暂存所有改动（或仅 `files`）。
+- 仅当有已暂存内容时才提交；工作树干净会如实报告，并仍执行推送，以发送已提交但未推送的提交。
+- 推送前尽力拉取；拉取失败作为警告报告，不中断推送。
+- 凭据通过进程内的凭据助手读取环境变量交给 git——从不落盘，也从不放在命令行上。
+- 工具**不会**替你审阅 diff；需要审阅时请先检查改动。
 
-## Example
+## 示例
 
 ```
 git_quick_push({
@@ -53,12 +46,10 @@ git_quick_push({
 })
 ```
 
-## Notes
+## 说明
 
-- This package is distributed through GitHub. It is marked `private` in `package.json` so
-  it is not accidentally published to npm; install it from a local checkout with
-  `install_bundle`.
+- 本包通过 GitHub 分发。`package.json` 中标记 `private`，避免误发布到 npm；请从本地 checkout 用 `install_bundle` 安装。
 
-## License
+## 许可证
 
-MIT — see [LICENSE](LICENSE).
+MIT —— 见 [LICENSE](LICENSE)。
